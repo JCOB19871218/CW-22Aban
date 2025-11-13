@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:util="http://www.springframework.org/schema/util"
+       xsi:schemaLocation="http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans.xsd http://www.springframework.org/schema/util https://www.springframework.org/schema/util/spring-util.xsd">
+
+    <!--    handler mapping-->
+    <bean class="org.springframework.web.servlet.handler.SimpleUrlHandlerMapping">
+        <property name="urlMap">
+            <map>
+                <entry key="/contact" value-ref="contactController"/>
+            </map>
+
+        </property>
+    </bean>
+    <!--    controller bean-->
+    <bean id="contactController" class="controller.ContactController">
+    <constructor-arg ref="contactService"/>
+    </bean>
+
+    <!--    resolve view-->
+    <bean class="org.springframework.web.servlet.view.InternalResourceViewResolver">
+        <property name="prefix" value="/WEB-INF/views/"/>
+        <property name="suffix" value=".jsp"/>
+    </bean>
+
+
+    <bean id="entityManagerFactory" class="org.springframework.orm.jpa.LocalEntityManagerFactoryBean">
+        <property name="persistenceUnitName" value="pu"/>
+    </bean>
+    <bean id="contactRepository" class="repository.impl.ContactRepositoryImpl">
+        <constructor-arg ref="entityManagerFactory"/>
+    </bean>
+    <bean id="contactService" class="service.impl.ContactServiceImpl">
+        <constructor-arg ref="contactRepository"/>
+    </bean>
+
+
+</beans>
